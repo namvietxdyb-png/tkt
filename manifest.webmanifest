@@ -6,8 +6,8 @@
   "id": "/tkt/",
   "start_url": "/tkt/",
   "scope": "/tkt/",
-  "display": "standalone",
-  "orientation": "portrait",
+  "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#2c415e",
   "icons": [
@@ -35,5 +35,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
