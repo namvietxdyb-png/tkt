@@ -1,0 +1,17 @@
+{
+  "name": "TKT – Tân Kim Thành",
+  "short_name": "TKT",
+  "description": "TKT – Công ty CP Đầu tư và Phát triển Tân Kim Thành",
+  "lang": "vi",
+  "id": "/tkt/",
+  "start_url": "/tkt/",
+  "scope": "/tkt/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#2c415e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
