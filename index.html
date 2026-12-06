@@ -54,7 +54,7 @@ function tktLock(v){try{if(screen.orientation&&screen.orientation.lock)screen.or
 tktLock('portrait');
 window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){return}
 if(!(h.endsWith('.googleusercontent.com')||h==='script.google.com'))return;
-const d=e.data;if(d&&d.tkt==='orient')tktLock(d.v==='landscape'?'landscape':'portrait');if(d&&d.tkt==='reload'){try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})}catch(_){}setTimeout(()=>location.reload(),150)}});
+const d=e.data;if(d&&d.tkt==='orient')tktLock(d.v==='landscape'?'landscape':'portrait');if(d&&d.tkt==='fs'){const D=document,el=D.documentElement;if(d.v==='landscape'){const go=()=>tktLock('landscape');try{if(!D.fullscreenElement&&el.requestFullscreen){el.requestFullscreen({navigationUI:'hide'}).then(go,go)}else go()}catch(_){go()}}else{tktLock('portrait');try{if(D.fullscreenElement&&!matchMedia('(display-mode: fullscreen)').matches)D.exitFullscreen().catch(()=>{})}catch(_){}}}if(d&&d.tkt==='reload'){try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update()}).catch(()=>{})}catch(_){}setTimeout(()=>location.reload(),150)}});
 window.addEventListener('appinstalled',()=>{cai.style.display='none'});
 </script>
 </body>
