@@ -38,17 +38,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3f4f2;font-family:sy
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
 let dp=null;const cai=document.getElementById('cai'),hd=document.getElementById('hd');
-let hide=false;try{hide=localStorage.getItem('cai_x_tkt')==='1'}catch(e){}
-if(!standalone&&!hide&&isIOS)setTimeout(()=>{cai.style.display='flex'},1500);
+let hide=false;try{hide=localStorage.getItem('cai_x_tkt2')==='1'}catch(e){}
+if(!standalone&&!hide)setTimeout(()=>{cai.style.display='flex'},isIOS?1500:3000);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone&&!hide)cai.style.display='flex'});
 function huongDan(){const L=isIOS?(/CriOS|FxiOS|EdgiOS/.test(ua)?['Mở trang này bằng <b>Safari</b> (iPhone chỉ cài được từ Safari).','Bấm nút <b>Chia sẻ</b> ⬆ ở thanh dưới.','Kéo xuống, chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.']:['Bấm nút <b>Chia sẻ</b> ⬆ ở thanh dưới của Safari.','Kéo xuống, chọn <b>Thêm vào MH chính</b>.','Bấm <b>Thêm</b> ở góc trên bên phải.'])
-  :isAnd?['Mở trang này bằng <b>Chrome</b>.','Bấm menu <b>⋮</b> ở góc trên bên phải.','Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>, rồi bấm <b>Cài đặt</b>.']
+  :isAnd?['Mở trang này bằng <b>Chrome</b>.','Bấm menu <b>⋮</b> ở góc trên bên phải.','Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>, rồi bấm <b>Cài đặt</b>.','Nếu menu chỉ có <b>Mở ứng dụng</b> thì máy đã cài sẵn: bấm vào đó, hoặc mở biểu tượng <b>TKT</b> trên màn hình chính.']
   :['Mở trang này bằng <b>Chrome</b> hoặc <b>Edge</b>.','Bấm biểu tượng <b>cài đặt ⊕</b> ở cuối thanh địa chỉ (hoặc menu ⋮ → <b>Truyền, lưu và chia sẻ</b> → <b>Cài đặt trang dưới dạng ứng dụng</b>).','Bấm <b>Cài đặt</b>.'];
   document.getElementById('hdL').innerHTML=L.map(x=>'<li>'+x+'</li>').join('');hd.style.display='flex'}
 document.getElementById('caiBtn').onclick=async()=>{if(!dp){const b=document.getElementById('caiBtn');b.textContent='Đang chuẩn bị…';for(let i=0;i<20&&!dp;i++)await new Promise(r=>setTimeout(r,200));b.textContent='Cài đặt'}if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;cai.style.display='none'}else huongDan()};
-document.getElementById('caiX').onclick=()=>{cai.style.display='none';try{localStorage.setItem('cai_x_tkt','1')}catch(e){}};
+document.getElementById('caiX').onclick=()=>{cai.style.display='none';try{localStorage.setItem('cai_x_tkt2','1')}catch(e){}};
 document.getElementById('hdOk').onclick=()=>{hd.style.display='none'};
 function tktLock(v){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock(v).catch(()=>{})}catch(_){}}
 tktLock('portrait');
